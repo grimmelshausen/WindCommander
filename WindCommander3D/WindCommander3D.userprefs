@@ -1,11 +1,9 @@
 ﻿<Properties>
   <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
-  <MonoDevelop.Ide.Workbench ActiveDocument="Assets\SimulationLogger.cs">
+  <MonoDevelop.Ide.Workbench ActiveDocument="Assets\PanelEscMenuInput.cs">
     <Files>
-      <File FileName="Assets\ShipDebugInfoLabel.cs" Line="18" Column="35" />
-      <File FileName="Assets\Scripts\Physics\ShipMainSailForce.cs" Line="49" Column="3" />
-      <File FileName="Assets\SimulationLogger.cs" Line="44" Column="17" />
-      <File FileName="Assets\SailRopeController.cs" Line="62" Column="45" />
+      <File FileName="Assets\PanelEscMenuInput.cs" Line="19" Column="39" />
+      <File FileName="Assets\Scripts\Game\TutorialStateSelector.cs" Line="17" Column="2" />
     </Files>
   </MonoDevelop.Ide.Workbench>
   <MonoDevelop.Ide.DebuggingService.Breakpoints>
