@@ -53,7 +53,7 @@ public class NGUIUpdateManager : MonoBehaviour
 	{
 		if (mInst == null)
 		{
-			mInst = GameObject.FindObjectOfType(typeof(NGUIUpdateManager)) as NGUIUpdateManager;
+			mInst = GameObject.FindAnyObjectByType(typeof(NGUIUpdateManager)) as NGUIUpdateManager;
 
 			if (mInst == null && Application.isPlaying)
 			{

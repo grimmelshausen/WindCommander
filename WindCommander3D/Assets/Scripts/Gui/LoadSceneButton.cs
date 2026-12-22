@@ -12,6 +12,6 @@ public class LoadSceneButton : MonoBehaviour {
 	
 	void OnClick()
     {
-        Application.LoadLevel(levelName);
+        UnityEngine.SceneManagement.SceneManager.LoadScene(levelName);
     }
 }

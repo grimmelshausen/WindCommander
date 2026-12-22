@@ -54,8 +54,7 @@ static public class NGUITools
 	{
 		get
 		{
-			return Application.platform != RuntimePlatform.WindowsWebPlayer &&
-				Application.platform != RuntimePlatform.OSXWebPlayer;
+			return Application.platform != RuntimePlatform.WebGLPlayer;
 		}
 	}
 
@@ -83,19 +82,19 @@ static public class NGUITools
 		{
 			if (mListener == null)
 			{
-				mListener = GameObject.FindObjectOfType(typeof(AudioListener)) as AudioListener;
+				mListener = GameObject.FindAnyObjectByType(typeof(AudioListener)) as AudioListener;
 
 				if (mListener == null)
 				{
 					Camera cam = Camera.main;
-					if (cam == null) cam = GameObject.FindObjectOfType(typeof(Camera)) as Camera;
+					if (cam == null) cam = GameObject.FindAnyObjectByType(typeof(Camera)) as Camera;
 					if (cam != null) mListener = cam.gameObject.AddComponent<AudioListener>();
 				}
 			}
 
 			if (mListener != null && mListener.enabled && NGUITools.GetActive(mListener.gameObject))
 			{
-				AudioSource source = mListener.audio;
+				AudioSource source = mListener.GetComponent<AudioSource>();
 				if (source == null) source = mListener.gameObject.AddComponent<AudioSource>();
 				source.pitch = pitch;
 				source.PlayOneShot(clip, volume);

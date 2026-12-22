@@ -37,14 +37,14 @@ public class ShipHeelingForce : MonoBehaviour {
         if (!furlSails.sailsFurled)
         {
             // The wind relative to the ship's velocity
-            Vector3 relWind = wind.Wind() - this.rigidbody.velocity;
+            Vector3 relWind = wind.Wind() - this.GetComponent<Rigidbody>().linearVelocity;
        
 			Vector3 heelForce = Vector3.Project(relWind, this.mainSailHinge.right);
 			Debug.DrawLine(heelForceTransform.position, heelForceTransform.position+heelForce, Color.red);
 			heelForce = Vector3.Project(heelForce, ship.right);
 			Debug.DrawLine(heelForceTransform.position, heelForceTransform.position+heelForce, Color.green);
 
-            this.rigidbody.AddForceAtPosition(heelForce*heelStrength, heelForceTransform.position);
+            this.GetComponent<Rigidbody>().AddForceAtPosition(heelForce*heelStrength, heelForceTransform.position);
             
         }
 	}

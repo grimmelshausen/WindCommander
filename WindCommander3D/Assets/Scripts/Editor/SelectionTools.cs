@@ -10,8 +10,8 @@ public class SelectionTools
 		if (HasValidTransform())
 		{
 			GameObject[] gos = Selection.gameObjects;
-			bool val = !Selection.activeGameObject.active;
-			foreach (GameObject go in gos) go.SetActiveRecursively(val);
+			bool val = !Selection.activeGameObject.activeSelf;
+			foreach (GameObject go in gos) go.SetActive(val);
 		}
 	}
 

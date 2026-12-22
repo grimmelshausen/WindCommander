@@ -17,7 +17,7 @@ public class ShipRudderForce : MonoBehaviour {
 
 	// Use this for initialization
 	void Start () {
-		r = this.rigidbody;
+		r = this.GetComponent<Rigidbody>();
 	}
 	
 	void FixedUpdate () {
@@ -37,10 +37,10 @@ public class ShipRudderForce : MonoBehaviour {
 
 
 		
-		Vector3 f = -strength * Vector3.Project(this.rigidbody.velocity, -rudderHinge.right);
+		Vector3 f = -strength * Vector3.Project(this.GetComponent<Rigidbody>().linearVelocity, -rudderHinge.right);
 		f.y = 0; //project on the y plane
         Vector3 p = rudderForcePos.position;
-		this.rigidbody.AddForceAtPosition(f, p);
+		this.GetComponent<Rigidbody>().AddForceAtPosition(f, p);
 		Debug.DrawLine(p, p + f);
 	
 	}

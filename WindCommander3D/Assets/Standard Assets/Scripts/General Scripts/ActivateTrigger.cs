@@ -36,7 +36,7 @@ public class ActivateTrigger : MonoBehaviour {
 				case Mode.Replace:
 					if (source != null) {
 						Object.Instantiate (source, targetGameObject.transform.position, targetGameObject.transform.rotation);
-						DestroyObject (targetGameObject);
+						Destroy (targetGameObject);
 					}
 					break;
 				case Mode.Activate:
@@ -47,7 +47,7 @@ public class ActivateTrigger : MonoBehaviour {
 						targetBehaviour.enabled = true;
 					break;	
 				case Mode.Animate:
-					targetGameObject.animation.Play ();
+					targetGameObject.GetComponent<Animation>().Play ();
 					break;	
 				case Mode.Deactivate:
 					targetGameObject.SetActive(false);

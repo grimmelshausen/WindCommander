@@ -9,7 +9,7 @@ public class WaterFrictionForce : MonoBehaviour {
 
 	// Use this for initialization
 	void Start () {
-		r = this.rigidbody;
+		r = this.GetComponent<Rigidbody>();
 	}
 	
 	// Update is called once per frame
@@ -21,7 +21,7 @@ public class WaterFrictionForce : MonoBehaviour {
 		
 		
 		//Drag
-		float velocityMagnitude = r.velocity.sqrMagnitude;
-		r.AddForce(-r.velocity.normalized*velocityMagnitude*waterFriction);
+		float velocityMagnitude = r.linearVelocity.sqrMagnitude;
+		r.AddForce(-r.linearVelocity.normalized*velocityMagnitude*waterFriction);
 	}
 }

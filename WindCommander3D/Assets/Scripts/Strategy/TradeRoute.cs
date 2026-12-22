@@ -270,7 +270,7 @@ public class TradeRoute : MonoBehaviour
 	void OnEnable()
 	{
 		list.Add(this);
-		name = "Trade Route " + GetInstanceID();
+		name = "Trade Route " + GetEntityId();
 	}
 	
 	/// <summary>
@@ -357,7 +357,7 @@ public class TradeRoute : MonoBehaviour
 					if (mMesh == null)
 					{
 						mMesh = new Mesh();
-						mMesh.name = "Trade Route " + GetInstanceID();
+						mMesh.name = "Trade Route " + GetEntityId();
 					}
 					
 					if (mFilter == null)
@@ -378,7 +378,7 @@ public class TradeRoute : MonoBehaviour
 					{
 						mRen = gameObject.AddComponent<MeshRenderer>();
 						mRen.material = mMat;
-						mRen.castShadows = false;
+						mRen.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 						mRen.receiveShadows = false;
 					}
 				

@@ -104,7 +104,7 @@ public class Cannon : MonoBehaviour
 				// Ensure that the newly instantiated object's collider won't collide with our colliders
 				if (mColliders != null)
 				{
-					Collider col = go.collider;
+					Collider col = go.GetComponent<Collider>();
 
 					if (col != null)
 					{
@@ -141,7 +141,7 @@ public class Cannon : MonoBehaviour
 
 					// NOTE: For physics-accurate results we should append the ship's velocity as well,
 					// but this makes the auto-aiming logic fail unless the ship isn't moving.
-					rb.velocity = vel;
+					rb.linearVelocity = vel;
 				}
 				else
 				{

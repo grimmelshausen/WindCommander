@@ -11,8 +11,8 @@ public class Highlightable : MonoBehaviour
 	
 	void Start()
 	{
-		if (renderer == null) Object.Destroy(this);
-		else mColor = renderer.material.color;
+		if (GetComponent<Renderer>() == null) Object.Destroy(this);
+		else mColor = GetComponent<Renderer>().material.color;
 	}
 	
 	// NOTE: Unity currently has a bug where OnMouseEnter and OnMouseExit gets fired every few frames
@@ -34,12 +34,12 @@ public class Highlightable : MonoBehaviour
 		if (!mHighlight && mAlpha < 0.001f)
 		{
 			mModified = false;
-			renderer.material.color = mColor;
+			GetComponent<Renderer>().material.color = mColor;
 		}
 		else
 		{
 			mModified = true;
-			renderer.material.color = Color.Lerp(mColor, mTargetColor, mAlpha);
+			GetComponent<Renderer>().material.color = Color.Lerp(mColor, mTargetColor, mAlpha);
 		}
 	}
 }

@@ -36,3 +36,15 @@
 /WindCommander3D/obj/Debug
 
 /WindCommander3D/Assets/UnityVS.meta
+
+/WindCommander3D/Logs
+
+/WindCommander3D/UserSettings
+
+/WindCommander3D/obj
+
+/WindCommander3D/.vs
+
+Thumbs.db
+
+*.stackdump

@@ -30,10 +30,10 @@ public class FurlSails : MonoBehaviour {
 		sailsFurled = !sailsFurled;
 		if (sailsFurled)
             foreach(Transform t in sails)
-			    t.renderer.material.SetFloat("_Cutoff", 1);
+			    t.GetComponent<Renderer>().material.SetFloat("_Cutoff", 1);
 		else
             foreach(Transform t in sails)
-			    t.renderer.material.SetFloat("_Cutoff", 0);
+			    t.GetComponent<Renderer>().material.SetFloat("_Cutoff", 0);
 
         shipForce.sailsFurled = sailsFurled;
 	}

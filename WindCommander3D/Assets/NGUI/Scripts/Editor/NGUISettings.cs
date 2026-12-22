@@ -35,10 +35,17 @@ public class NGUISettings
 	static int mDynFontSize = 16;
 	static FontStyle mDynFontStyle = FontStyle.Normal;
 
-	static Object GetObject (string name)
+	// References are remembered by asset path. Instance IDs, which this used to store,
+	// are no longer available as plain integers.
+	static T GetObject<T> (string name) where T : Object
 	{
-		int assetID = EditorPrefs.GetInt(name, -1);
-		return (assetID != -1) ? EditorUtility.InstanceIDToObject(assetID) : null;
+		string path = EditorPrefs.GetString(name + " Path", "");
+		return string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<T>(path);
+	}
+
+	static void SetObject (string name, Object obj)
+	{
+		EditorPrefs.SetString(name + " Path", (obj != null) ? AssetDatabase.GetAssetPath(obj) : "");
 	}
 
 	static void Load ()
@@ -47,10 +54,10 @@ public class NGUISettings
 		mPartial		= EditorPrefs.GetString("NGUI Partial");
 		mFontName		= EditorPrefs.GetString("NGUI Font Name");
 		mAtlasName		= EditorPrefs.GetString("NGUI Atlas Name");
-		mFontData		= GetObject("NGUI Font Asset") as TextAsset;
-		mFontTexture	= GetObject("NGUI Font Texture") as Texture2D;
-		mFont			= GetObject("NGUI Font") as UIFont;
-		mAtlas			= GetObject("NGUI Atlas") as UIAtlas;
+		mFontData		= GetObject<TextAsset>("NGUI Font Asset");
+		mFontTexture	= GetObject<Texture2D>("NGUI Font Texture");
+		mFont			= GetObject<UIFont>("NGUI Font");
+		mAtlas			= GetObject<UIAtlas>("NGUI Atlas");
 		mAtlasPadding	= EditorPrefs.GetInt("NGUI Atlas Padding", 1);
 		mAtlasTrimming	= EditorPrefs.GetBool("NGUI Atlas Trimming", true);
 		mAtlasPMA		= EditorPrefs.GetBool("NGUI Atlas PMA", true);
@@ -58,7 +65,7 @@ public class NGUISettings
 		mForceSquare	= EditorPrefs.GetBool("NGUI Force Square Atlas", true);
 		mPivot			= (UIWidget.Pivot)EditorPrefs.GetInt("NGUI Pivot", (int)mPivot);
 		mLayer			= EditorPrefs.GetInt("NGUI Layer", -1);
-		mDynFont		= GetObject("NGUI DynFont") as Font;
+		mDynFont		= GetObject<Font>("NGUI DynFont");
 		mDynFontSize	= EditorPrefs.GetInt("NGUI DynFontSize", 16);
 		mDynFontStyle	= (FontStyle)EditorPrefs.GetInt("NGUI DynFontStyle", (int)FontStyle.Normal);
 
@@ -78,10 +85,10 @@ public class NGUISettings
 		EditorPrefs.SetString("NGUI Partial", mPartial);
 		EditorPrefs.SetString("NGUI Font Name", mFontName);
 		EditorPrefs.SetString("NGUI Atlas Name", mAtlasName);
-		EditorPrefs.SetInt("NGUI Font Asset", (mFontData != null) ? mFontData.GetInstanceID() : -1);
-		EditorPrefs.SetInt("NGUI Font Texture", (mFontTexture != null) ? mFontTexture.GetInstanceID() : -1);
-		EditorPrefs.SetInt("NGUI Font", (mFont != null) ? mFont.GetInstanceID() : -1);
-		EditorPrefs.SetInt("NGUI Atlas", (mAtlas != null) ? mAtlas.GetInstanceID() : -1);
+		SetObject("NGUI Font Asset", mFontData);
+		SetObject("NGUI Font Texture", mFontTexture);
+		SetObject("NGUI Font", mFont);
+		SetObject("NGUI Atlas", mAtlas);
 		EditorPrefs.SetInt("NGUI Atlas Padding", mAtlasPadding);
 		EditorPrefs.SetBool("NGUI Atlas Trimming", mAtlasTrimming);
 		EditorPrefs.SetBool("NGUI Atlas PMA", mAtlasPMA);
@@ -89,7 +96,7 @@ public class NGUISettings
 		EditorPrefs.SetBool("NGUI Force Square Atlas", mForceSquare);
 		EditorPrefs.SetInt("NGUI Pivot", (int)mPivot);
 		EditorPrefs.SetInt("NGUI Layer", mLayer);
-		EditorPrefs.SetInt("NGUI DynFont", (mDynFont != null) ? mDynFont.GetInstanceID() : -1);
+		SetObject("NGUI DynFont", mDynFont);
 		EditorPrefs.SetInt("NGUI DynFontSize", mDynFontSize);
 		EditorPrefs.SetInt("NGUI DynFontStyle", (int)mDynFontStyle);
 

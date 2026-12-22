@@ -5,6 +5,6 @@ public class ButtonRestart : MonoBehaviour {
 
 	void OnClick()
 	{
-		Application.LoadLevel (Application.loadedLevelName);
+		UnityEngine.SceneManagement.SceneManager.LoadScene (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
 	}
 }

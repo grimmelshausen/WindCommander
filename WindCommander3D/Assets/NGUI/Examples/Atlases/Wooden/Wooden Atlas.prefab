@@ -3,12 +3,13 @@
 --- !u!1 &100000
 GameObject:
   m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
   m_Component:
-  - 4: {fileID: 400000}
-  - 114: {fileID: 11400000}
+  - component: {fileID: 400000}
+  - component: {fileID: 11400000}
   m_Layer: 0
   m_Name: Wooden Atlas
   m_TagString: Untagged
@@ -16,33 +17,33 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!1002 &100001
-EditorExtensionImpl:
-  serializedVersion: 6
 --- !u!4 &400000
 Transform:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100000}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
---- !u!1002 &400001
-EditorExtensionImpl:
-  serializedVersion: 6
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &11400000
 MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100000}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4d0c51bb0b6e93049af5e88f93826e3b, type: 3}
   m_Name: 
+  m_EditorClassIdentifier: 
   material: {fileID: 2100000, guid: ec268c3ea1baceb4abb2168daed86f68, type: 2}
   sprites:
   - name: Wooden Background
@@ -187,8 +188,8 @@ MonoBehaviour:
     rotated: 0
     paddingLeft: 0
     paddingRight: 0
-    paddingTop: .0344827585
-    paddingBottom: .0344827585
+    paddingTop: 0.03448276
+    paddingBottom: 0.03448276
   - name: Arimo20
     outer:
       serializedVersion: 2
@@ -204,9 +205,9 @@ MonoBehaviour:
       height: 116
     rotated: 0
     paddingLeft: 0
-    paddingRight: .00392156886
+    paddingRight: 0.003921569
     paddingTop: 0
-    paddingBottom: 1.20689654
+    paddingBottom: 1.2068965
   - name: Row Outline
     outer:
       serializedVersion: 2
@@ -240,9 +241,9 @@ MonoBehaviour:
       height: 126
     rotated: 0
     paddingLeft: 0
-    paddingRight: .00793650839
+    paddingRight: 0.007936508
     paddingTop: 0
-    paddingBottom: .00793650839
+    paddingBottom: 0.007936508
   - name: Arimo18
     outer:
       serializedVersion: 2
@@ -258,9 +259,9 @@ MonoBehaviour:
       height: 93
     rotated: 0
     paddingLeft: 0
-    paddingRight: .00393700786
+    paddingRight: 0.003937008
     paddingTop: 0
-    paddingBottom: .365591407
+    paddingBottom: 0.3655914
   - name: Flag-FR
     outer:
       serializedVersion: 2
@@ -277,8 +278,8 @@ MonoBehaviour:
     rotated: 0
     paddingLeft: 0
     paddingRight: 0
-    paddingTop: .365384609
-    paddingBottom: .173076928
+    paddingTop: 0.3653846
+    paddingBottom: 0.17307693
   - name: Flag-US
     outer:
       serializedVersion: 2
@@ -295,8 +296,8 @@ MonoBehaviour:
     rotated: 0
     paddingLeft: 0
     paddingRight: 0
-    paddingTop: .365384609
-    paddingBottom: .173076928
+    paddingTop: 0.3653846
+    paddingBottom: 0.17307693
   - name: Checkmark
     outer:
       serializedVersion: 2
@@ -311,28 +312,10 @@ MonoBehaviour:
       width: 32
       height: 31
     rotated: 0
-    paddingLeft: .03125
+    paddingLeft: 0.03125
     paddingRight: 0
     paddingTop: 0
-    paddingBottom: .161290318
+    paddingBottom: 0.16129032
   mCoordinates: 0
   mPixelSize: 1
   mReplacement: {fileID: 0}
---- !u!1002 &11400001
-EditorExtensionImpl:
-  serializedVersion: 6
---- !u!1001 &100100000
-Prefab:
-  m_ObjectHideFlags: 1
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-  m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 100000}
-  m_IsPrefabParent: 1
-  m_IsExploded: 1
---- !u!1002 &100100001
-EditorExtensionImpl:
-  serializedVersion: 6

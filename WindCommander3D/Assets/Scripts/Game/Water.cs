@@ -37,7 +37,7 @@ public class Water : MonoBehaviour
 	// camera will just work!
 	public void OnWillRenderObject()
 	{
-		if( !enabled || !renderer || !renderer.sharedMaterial || !renderer.enabled )
+		if( !enabled || !GetComponent<Renderer>() || !GetComponent<Renderer>().sharedMaterial || !GetComponent<Renderer>().enabled )
 			return;
 			
 		Camera cam = Camera.current;
@@ -97,16 +97,16 @@ public class Water : MonoBehaviour
 			reflectionCamera.cullingMask = ~(1<<4) & m_ReflectLayers.value; // never render water layer
 			reflectionCamera.targetTexture = m_ReflectionTexture;
 
-			GL.SetRevertBackfacing (true);
+			GL.invertCulling = true;
 			{
 				Vector3 euler = cam.transform.eulerAngles;
 				reflectionCamera.transform.position = newpos;
 				reflectionCamera.transform.eulerAngles = new Vector3(-euler.x, euler.y, euler.z);
 				reflectionCamera.Render();
 			}
-			GL.SetRevertBackfacing (false);
+			GL.invertCulling = false;
 
-			renderer.sharedMaterial.SetTexture( "_ReflectionTex", m_ReflectionTexture );
+			GetComponent<Renderer>().sharedMaterial.SetTexture( "_ReflectionTex", m_ReflectionTexture );
 			
 			QualitySettings.shadowDistance = saved;
 		}
@@ -129,7 +129,7 @@ public class Water : MonoBehaviour
 			refractionCamera.transform.rotation = cam.transform.rotation;
 			refractionCamera.Render();
 
-			renderer.sharedMaterial.SetTexture( "_RefractionTex", m_RefractionTexture );
+			GetComponent<Renderer>().sharedMaterial.SetTexture( "_RefractionTex", m_RefractionTexture );
 		}
 		
 		// Restore pixel light count
@@ -184,8 +184,8 @@ public class Water : MonoBehaviour
 	// old cards to make water texture scroll.
 	void LateUpdate()
 	{
-		if (!renderer) return;
-		Material mat = renderer.sharedMaterial;
+		if (!GetComponent<Renderer>()) return;
+		Material mat = GetComponent<Renderer>().sharedMaterial;
 		if (!mat) return;
 			
 		Vector4 waveSpeed = mat.GetVector( "_WaveSpeed" );
@@ -211,7 +211,7 @@ public class Water : MonoBehaviour
 		mat.SetVector( "_WaveOffset", offsetClamped );
 		mat.SetVector( "_WaveScale4", waveScale4 );
 			
-		Vector3 waterSize = renderer.bounds.size;		
+		Vector3 waterSize = GetComponent<Renderer>().bounds.size;		
 		Vector3 scale = new Vector3( waterSize.x*waveScale4.x, waterSize.z*waveScale4.y, 1 );
 		Matrix4x4 scrollMatrix = Matrix4x4.TRS( new Vector3(offsetClamped.x, offsetClamped.y,0), Quaternion.identity, scale );
 		mat.SetMatrix( "_WaveMatrix", scrollMatrix );
@@ -275,7 +275,7 @@ public class Water : MonoBehaviour
 				if( m_ReflectionTexture )
 					DestroyImmediate( m_ReflectionTexture );
 				m_ReflectionTexture = new RenderTexture( m_TextureSize, m_TextureSize, 16 );
-				m_ReflectionTexture.name = "__WaterReflection" + GetInstanceID();
+				m_ReflectionTexture.name = "__WaterReflection" + GetEntityId();
 				m_ReflectionTexture.isPowerOfTwo = true;
 				m_ReflectionTexture.hideFlags = HideFlags.DontSave;
 				m_OldReflectionTextureSize = m_TextureSize;
@@ -285,12 +285,12 @@ public class Water : MonoBehaviour
 			reflectionCamera = m_ReflectionCameras[currentCamera] as Camera;
 			if( !reflectionCamera ) // catch both not-in-dictionary and in-dictionary-but-deleted-GO
 			{
-				GameObject go = new GameObject( "Water Refl Camera id" + GetInstanceID() + " for " + currentCamera.GetInstanceID(), typeof(Camera), typeof(Skybox) );
-				reflectionCamera = go.camera;
+				GameObject go = new GameObject( "Water Refl Camera id" + GetEntityId() + " for " + currentCamera.GetEntityId(), typeof(Camera), typeof(Skybox) );
+				reflectionCamera = go.GetComponent<Camera>();
 				reflectionCamera.enabled = false;
 				reflectionCamera.transform.position = transform.position;
 				reflectionCamera.transform.rotation = transform.rotation;
-				reflectionCamera.gameObject.AddComponent("FlareLayer");
+				reflectionCamera.gameObject.AddComponent<FlareLayer>();
 				go.hideFlags = HideFlags.HideAndDontSave;
 				m_ReflectionCameras[currentCamera] = reflectionCamera;
 			}
@@ -304,7 +304,7 @@ public class Water : MonoBehaviour
 				if( m_RefractionTexture )
 					DestroyImmediate( m_RefractionTexture );
 				m_RefractionTexture = new RenderTexture( m_TextureSize, m_TextureSize, 16 );
-				m_RefractionTexture.name = "__WaterRefraction" + GetInstanceID();
+				m_RefractionTexture.name = "__WaterRefraction" + GetEntityId();
 				m_RefractionTexture.isPowerOfTwo = true;
 				m_RefractionTexture.hideFlags = HideFlags.DontSave;
 				m_OldRefractionTextureSize = m_TextureSize;
@@ -314,12 +314,12 @@ public class Water : MonoBehaviour
 			refractionCamera = m_RefractionCameras[currentCamera] as Camera;
 			if( !refractionCamera ) // catch both not-in-dictionary and in-dictionary-but-deleted-GO
 			{
-				GameObject go = new GameObject( "Water Refr Camera id" + GetInstanceID() + " for " + currentCamera.GetInstanceID(), typeof(Camera), typeof(Skybox) );
-				refractionCamera = go.camera;
+				GameObject go = new GameObject( "Water Refr Camera id" + GetEntityId() + " for " + currentCamera.GetEntityId(), typeof(Camera), typeof(Skybox) );
+				refractionCamera = go.GetComponent<Camera>();
 				refractionCamera.enabled = false;
 				refractionCamera.transform.position = transform.position;
 				refractionCamera.transform.rotation = transform.rotation;
-				refractionCamera.gameObject.AddComponent("FlareLayer");
+				refractionCamera.gameObject.AddComponent<FlareLayer>();
 				go.hideFlags = HideFlags.HideAndDontSave;
 				m_RefractionCameras[currentCamera] = refractionCamera;
 			}
@@ -336,10 +336,10 @@ public class Water : MonoBehaviour
 	
 	private WaterMode FindHardwareWaterSupport()
 	{
-		if( !SystemInfo.supportsRenderTextures || !renderer )
+		if( !SystemInfo.supportsRenderTextures || !GetComponent<Renderer>() )
 			return WaterMode.Simple;
 			
-		Material mat = renderer.sharedMaterial;
+		Material mat = GetComponent<Renderer>().sharedMaterial;
 		if( !mat )
 			return WaterMode.Simple;
 			

@@ -25,7 +25,7 @@ public class ShipMainSailForce : MonoBehaviour {
 
 	// Use this for initialization
 	void Start () {
-		this.r = this.rigidbody;
+		this.r = this.GetComponent<Rigidbody>();
         this.wind = GameObject.FindGameObjectWithTag("Wind").GetComponent<WindController>();
 	}
 	
@@ -41,7 +41,7 @@ public class ShipMainSailForce : MonoBehaviour {
 			 */
 
 	        // The wind relative to the ship's velocity
-			Vector3 relWind = wind.Wind() - r.velocity;
+			Vector3 relWind = wind.Wind() - r.linearVelocity;
 
 			//Drag force
 			//Project rel wind onto sail.right. The force is not applied at the hinge but at windMainSailForcePos, so you can move it around to make it look nice (higher up will make the ship tilt more)

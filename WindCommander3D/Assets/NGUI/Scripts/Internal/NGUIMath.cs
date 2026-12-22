@@ -255,16 +255,7 @@ static public class NGUIMath
 
 	static public Vector3 ApplyHalfPixelOffset (Vector3 pos)
 	{
-		RuntimePlatform platform = Application.platform;
-
-		if (platform == RuntimePlatform.WindowsPlayer ||
-			platform == RuntimePlatform.WindowsWebPlayer ||
-			platform == RuntimePlatform.WindowsEditor ||
-			platform == RuntimePlatform.XBOX360)
-		{
-			pos.x = pos.x - 0.5f;
-			pos.y = pos.y + 0.5f;
-		}
+		// Only Direct3D 9 needed this offset, and Unity no longer has a Direct3D 9 renderer.
 		return pos;
 	}
 
@@ -276,16 +267,7 @@ static public class NGUIMath
 
 	static public Vector3 ApplyHalfPixelOffset (Vector3 pos, Vector3 scale)
 	{
-		RuntimePlatform platform = Application.platform;
-
-		if (platform == RuntimePlatform.WindowsPlayer ||
-			platform == RuntimePlatform.WindowsWebPlayer ||
-			platform == RuntimePlatform.WindowsEditor ||
-			platform == RuntimePlatform.XBOX360)
-		{
-			if (Mathf.RoundToInt(scale.x) == (Mathf.RoundToInt(scale.x * 0.5f) * 2)) pos.x = pos.x - 0.5f;
-			if (Mathf.RoundToInt(scale.y) == (Mathf.RoundToInt(scale.y * 0.5f) * 2)) pos.y = pos.y + 0.5f;
-		}
+		// Only Direct3D 9 needed this offset, and Unity no longer has a Direct3D 9 renderer.
 		return pos;
 	}
 

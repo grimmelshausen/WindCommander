@@ -14,23 +14,25 @@ public class PlayerWindParticle : MonoBehaviour {
     void Start()
     {
         this.wind = GameObject.FindGameObjectWithTag("Wind").GetComponent<WindController>();
-        this.particleSystem.simulationSpace = ParticleSystemSimulationSpace.World;
-        this.particleSystem.startSpeed = wind.Wind().magnitude;
+        ParticleSystem.MainModule main = this.GetComponent<ParticleSystem>().main;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.startSpeed = wind.Wind().magnitude;
     }
 	
 	// Update is called once per frame
 	void Update () {
 
         // the particles seen from the boat is WIND-BOAT.VEL
-        Vector3 particlesVec = wind.Wind() - playerShip.velocity;
+        Vector3 particlesVec = wind.Wind() - playerShip.linearVelocity;
 
 
 
-		this.particleSystem.startSpeed = wind.Wind().magnitude;
+		ParticleSystem.MainModule main = this.GetComponent<ParticleSystem>().main;
+		main.startSpeed = wind.Wind().magnitude;
         this.transform.rotation = Quaternion.FromToRotation(Vector3.forward, wind.Wind());
 
 
-        debugOutShipVel = playerShip.velocity;
+        debugOutShipVel = playerShip.linearVelocity;
         debugOutParticleVec = particlesVec;
 	}
 }

@@ -23,7 +23,7 @@ public class ShipWindForce : MonoBehaviour {
 		 * 
 		 */ 
 
-		this.rigidbody.AddForceAtPosition((windController.Wind() - this.rigidbody.velocity)*windOnHullStrength, windShipForcePos.position);
+		this.GetComponent<Rigidbody>().AddForceAtPosition((windController.Wind() - this.GetComponent<Rigidbody>().linearVelocity)*windOnHullStrength, windShipForcePos.position);
 
 	}
 }

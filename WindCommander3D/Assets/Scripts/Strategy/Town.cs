@@ -92,7 +92,7 @@ public class Town : MonoBehaviour
 			if (mShowInfo != value)
 			{
 				mShowInfo = value;
-				Transform view = mShowInfo ? transform.FindChild("Viewpoint") : null;
+				Transform view = mShowInfo ? transform.Find("Viewpoint") : null;
 				StrategicCamera.viewpoint = view;
 			}
 		}

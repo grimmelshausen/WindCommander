@@ -25,7 +25,7 @@ static public class WCTools
 		
 		while (rb == null && trans != null)
 		{
-			rb = trans.rigidbody;
+			rb = trans.GetComponent<Rigidbody>();
 			trans = trans.parent;
 		}
 		return rb;
@@ -56,7 +56,7 @@ static public class WCTools
 	
 	static public Bounds CalculateWorldBounds (Transform transform)
 	{
-		Collider collider = transform.collider;
+		Collider collider = transform.GetComponent<Collider>();
 		Bounds bounds = (collider != null) ? collider.bounds : new Bounds(transform.position, Vector3.zero);
 		Collider[] colliders = transform.GetComponentsInChildren<Collider>();
 		foreach (Collider col in colliders) bounds.Encapsulate(col.bounds);
@@ -222,7 +222,7 @@ static public class WCTools
 
 	static public void Broadcast (string funcName)
 	{
-		GameObject[] gos = GameObject.FindObjectsOfType(typeof(GameObject)) as GameObject[];
+		GameObject[] gos = UnityEngine.Object.FindObjectsByType<GameObject>();
 		foreach (GameObject go in gos) go.SendMessage(funcName, SendMessageOptions.DontRequireReceiver);
 	}
 }

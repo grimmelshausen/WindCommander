@@ -37,7 +37,7 @@ public class Localization : MonoBehaviour
 		{
 			if (mInstance == null)
 			{
-				mInstance = Object.FindObjectOfType(typeof(Localization)) as Localization;
+				mInstance = Object.FindAnyObjectByType(typeof(Localization)) as Localization;
 
 				if (mInstance == null)
 				{

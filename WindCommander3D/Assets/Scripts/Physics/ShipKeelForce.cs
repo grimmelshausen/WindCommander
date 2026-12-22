@@ -65,7 +65,7 @@ public class ShipKeelForce : MonoBehaviour {
 		this.transform.rotation = Quaternion.Euler(0, this.transform.rotation.eulerAngles.y, this.transform.rotation.eulerAngles.z); //the hack works better
 
         //Retardation
-        this.rigidbody.AddForce(-Vector3.Project(this.rigidbody.velocity, this.transform.right)*sidewaysRetardationStrength);
+        this.GetComponent<Rigidbody>().AddForce(-Vector3.Project(this.GetComponent<Rigidbody>().linearVelocity, this.transform.right)*sidewaysRetardationStrength);
         //Debug.DrawLine(shipTop.position, shipTop.position - Vector3.Project(this.rigidbody.velocity, this.transform.right), Color.red);
 
 

@@ -17,7 +17,7 @@ public class ArrowRelativWind : TogglableHelpGUI {
     
     // Update is called once per frame
     void Update () {
-        Vector3 to = wind.Wind() - ship.rigidbody.velocity;
+        Vector3 to = wind.Wind() - ship.GetComponent<Rigidbody>().linearVelocity;
         this.transform.position = ship.transform.position + offset;
         this.transform.rotation = Quaternion.FromToRotation(Vector3.forward, to);  
         this.transform.Rotate(Vector3.up, 180); // Yup. Rotate 180 deg because the arrow looks backwards

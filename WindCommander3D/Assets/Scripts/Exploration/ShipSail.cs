@@ -1,4 +1,21 @@
-﻿//using UnityEngine;
+﻿using UnityEngine;
+
+// The original sail damage logic is commented out below (it was already disabled before the
+// Unity 6 upgrade). The ship prefabs and scenes still carry ShipSail components, and current
+// Unity versions refuse to save a prefab whose script has no class. This empty class keeps those
+// components and their serialized values loadable; it has no behavior.
+[AddComponentMenu("Exploration/Ship Sail")]
+public class ShipSail : MonoBehaviour
+{
+	// Renderer associated with the sails
+	public Renderer sailRenderer;
+
+	// Due to the alpha channel of the texture used for this shader, the sail
+	// damage becomes visible after 0.2, and becomes too much after 0.55.
+	public Vector2 cutoffRange = new Vector2(0.2f, 0.55f);
+}
+
+//using UnityEngine;
 //
 //[AddComponentMenu("Exploration/Ship Sail")]
 //public class ShipSail : MonoBehaviour

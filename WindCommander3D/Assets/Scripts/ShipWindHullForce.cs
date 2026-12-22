@@ -14,8 +14,8 @@ public class ShipWindHullForce : MonoBehaviour {
     void FixedUpdate()
     {
         // The wind relative to the ship's velocity
-        Vector3 relWind = wind.Wind() - this.rigidbody.velocity;
+        Vector3 relWind = wind.Wind() - this.GetComponent<Rigidbody>().linearVelocity;
 
-        this.rigidbody.AddForce(relWind * shipHullWindForceStrength);
+        this.GetComponent<Rigidbody>().AddForce(relWind * shipHullWindForceStrength);
 	}
 }

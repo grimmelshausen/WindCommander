@@ -1,3 +1,5 @@
+// Upgrade NOTE: replaced 'mul(UNITY_MATRIX_MVP,*)' with 'UnityObjectToClipPos(*)'
+
 Shader "Game/Water"
 { 
 	Properties
@@ -71,22 +73,24 @@ CGPROGRAM
 	v2f vert(appdata v)
 	{
 		v2f o;
-		o.pos = mul (UNITY_MATRIX_MVP, v.vertex);
+		o.pos = UnityObjectToClipPos (v.vertex);
 		
-		// OpenGL
-		//o.uv = (v.vertex.xz + _OffsetScale.xy) * _OffsetScale.zw;
+		// Unity 4 either handed the shader pre-scaled vertices (non-uniform scale) or exposed the
+		// uniform scale as unity_Scale.w. Neither exists anymore, so apply the object's scale here.
+		float3 objectScale = float3(length(unity_ObjectToWorld._m00_m10_m20), length(unity_ObjectToWorld._m01_m11_m21), length(unity_ObjectToWorld._m02_m12_m22));
+		float2 scaledXZ = v.vertex.xz * objectScale.xz;
 		
-		// DirectX
-		o.uv_WaterColor = (v.vertex.xz + _OffsetScale.xy) * _OffsetScale.zw + 0.5 / 1024.0;
+		o.uv_WaterColor = (scaledXZ + _OffsetScale.xy) * _OffsetScale.zw + 0.5 / 1024.0;
 		
 		// scroll bump waves
 		float4 temp;
-		temp.xyzw = v.vertex.xzxz * _WaveScale4 / unity_Scale.w + _WaveOffset;
+		temp.xyzw = scaledXZ.xyxy * _WaveScale4 + _WaveOffset;
 		o.bumpuv0 = temp.xy;
 		o.bumpuv1 = temp.wz;
 		
-		// object space view direction (will normalize per pixel)
-		o.viewDir.xzy = ObjSpaceViewDir(v.vertex);
+		// object space view direction (will normalize per pixel). The object-space vector is
+		// squashed by the object's scale, so undo that to keep the direction undistorted.
+		o.viewDir.xzy = ObjSpaceViewDir(v.vertex) * objectScale;
 		
 #if defined(HAS_REFLECTION) || defined(HAS_REFRACTION)
 		o.ref = ComputeScreenPos(o.pos);

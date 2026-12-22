@@ -36,16 +36,16 @@ public class TerrainToolkitEditor : Editor {
 		}
 		Terrain terComponent = (Terrain) terrain.GetComponent(typeof(Terrain));
 		if (!terrain.guiSkin) {
-			terrain.guiSkin = (GUISkin) Resources.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/TerrainErosionEditorSkin.guiskin", typeof(GUISkin));
-			terrain.createIcon = (Texture2D) Resources.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/createIcon.png", typeof(Texture2D));
-			terrain.erodeIcon = (Texture2D) Resources.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/erodeIcon.png", typeof(Texture2D));
-			terrain.textureIcon = (Texture2D) Resources.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/textureIcon.png", typeof(Texture2D));
-			terrain.mooreIcon = (Texture2D) Resources.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/mooreIcon.png", typeof(Texture2D));
-			terrain.vonNeumannIcon = (Texture2D) Resources.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/vonNeumannIcon.png", typeof(Texture2D));
-			terrain.mountainsIcon = (Texture2D) Resources.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/mountainsIcon.png", typeof(Texture2D));
-			terrain.hillsIcon = (Texture2D) Resources.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/hillsIcon.png", typeof(Texture2D));
-			terrain.plateausIcon = (Texture2D) Resources.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/plateausIcon.png", typeof(Texture2D));
-			terrain.defaultTexture = (Texture2D) Resources.LoadAssetAtPath("Assets/TerrainToolkit/Textures/default.jpg", typeof(Texture2D));
+			terrain.guiSkin = (GUISkin) AssetDatabase.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/TerrainErosionEditorSkin.guiskin", typeof(GUISkin));
+			terrain.createIcon = (Texture2D) AssetDatabase.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/createIcon.png", typeof(Texture2D));
+			terrain.erodeIcon = (Texture2D) AssetDatabase.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/erodeIcon.png", typeof(Texture2D));
+			terrain.textureIcon = (Texture2D) AssetDatabase.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/textureIcon.png", typeof(Texture2D));
+			terrain.mooreIcon = (Texture2D) AssetDatabase.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/mooreIcon.png", typeof(Texture2D));
+			terrain.vonNeumannIcon = (Texture2D) AssetDatabase.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/vonNeumannIcon.png", typeof(Texture2D));
+			terrain.mountainsIcon = (Texture2D) AssetDatabase.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/mountainsIcon.png", typeof(Texture2D));
+			terrain.hillsIcon = (Texture2D) AssetDatabase.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/hillsIcon.png", typeof(Texture2D));
+			terrain.plateausIcon = (Texture2D) AssetDatabase.LoadAssetAtPath("Assets/TerrainToolkit/Editor/Resources/plateausIcon.png", typeof(Texture2D));
+			terrain.defaultTexture = (Texture2D) AssetDatabase.LoadAssetAtPath("Assets/TerrainToolkit/Textures/default.jpg", typeof(Texture2D));
 		}
 		if (!terrain.presetsInitialised) {
 			terrain.addPresets();
@@ -166,7 +166,7 @@ public class TerrainToolkitEditor : Editor {
 						return;
 					}
 					TerrainData terData = ter.terrainData;
-					Undo.RegisterUndo(terData, "Terrain Generator");
+					Undo.RegisterCompleteObjectUndo(terData, "Terrain Generator");
 					TerrainToolkit.GeneratorProgressDelegate generatorProgressDelegate = new TerrainToolkit.GeneratorProgressDelegate(updateGeneratorProgress);
 					terrain.generateTerrain(generatorProgressDelegate);
 					EditorUtility.ClearProgressBar();
@@ -228,7 +228,7 @@ public class TerrainToolkitEditor : Editor {
 						return;
 					}
 					TerrainData terData = ter.terrainData;
-					Undo.RegisterUndo(terData, "Terrain Generator");
+					Undo.RegisterCompleteObjectUndo(terData, "Terrain Generator");
 					TerrainToolkit.GeneratorProgressDelegate generatorProgressDelegate = new TerrainToolkit.GeneratorProgressDelegate(updateGeneratorProgress);
 					terrain.generateTerrain(generatorProgressDelegate);
 					EditorUtility.ClearProgressBar();
@@ -298,7 +298,7 @@ public class TerrainToolkitEditor : Editor {
 						return;
 					}
 					TerrainData terData = ter.terrainData;
-					Undo.RegisterUndo(terData, "Terrain Generator");
+					Undo.RegisterCompleteObjectUndo(terData, "Terrain Generator");
 					TerrainToolkit.GeneratorProgressDelegate generatorProgressDelegate = new TerrainToolkit.GeneratorProgressDelegate(updateGeneratorProgress);
 					terrain.generateTerrain(generatorProgressDelegate);
 					EditorUtility.ClearProgressBar();
@@ -331,7 +331,7 @@ public class TerrainToolkitEditor : Editor {
 						return;
 					}
 					TerrainData terData = ter.terrainData;
-					Undo.RegisterUndo(terData, "Smooth Terrain");
+					Undo.RegisterCompleteObjectUndo(terData, "Smooth Terrain");
 					TerrainToolkit.GeneratorProgressDelegate generatorProgressDelegate = new TerrainToolkit.GeneratorProgressDelegate(updateGeneratorProgress);
 					terrain.generateTerrain(generatorProgressDelegate);
 					EditorUtility.ClearProgressBar();
@@ -368,7 +368,7 @@ public class TerrainToolkitEditor : Editor {
 						return;
 					}
 					TerrainData terData = ter.terrainData;
-					Undo.RegisterUndo(terData, "Normalise Terrain");
+					Undo.RegisterCompleteObjectUndo(terData, "Normalise Terrain");
 					TerrainToolkit.GeneratorProgressDelegate generatorProgressDelegate = new TerrainToolkit.GeneratorProgressDelegate(updateGeneratorProgress);
 					terrain.generateTerrain(generatorProgressDelegate);
 					EditorUtility.ClearProgressBar();
@@ -461,7 +461,7 @@ public class TerrainToolkitEditor : Editor {
 						return;
 					}
 					TerrainData terData = ter.terrainData;
-					Undo.RegisterUndo(terData, "Terrain Erosion");
+					Undo.RegisterCompleteObjectUndo(terData, "Terrain Erosion");
 					// Start time...
 					DateTime startTime = DateTime.Now;
 					TerrainToolkit.ErosionProgressDelegate erosionProgressDelegate = new TerrainToolkit.ErosionProgressDelegate(updateErosionProgress);
@@ -670,7 +670,7 @@ public class TerrainToolkitEditor : Editor {
 						return;
 					}
 					TerrainData terData = ter.terrainData;
-					Undo.RegisterUndo(terData, "Terrain Erosion");
+					Undo.RegisterCompleteObjectUndo(terData, "Terrain Erosion");
 					// Start time...
 					DateTime startTime = DateTime.Now;
 					TerrainToolkit.ErosionProgressDelegate erosionProgressDelegate = new TerrainToolkit.ErosionProgressDelegate(updateErosionProgress);
@@ -747,7 +747,7 @@ public class TerrainToolkitEditor : Editor {
 						return;
 					}
 					TerrainData terData = ter.terrainData;
-					Undo.RegisterUndo(terData, "Terrain Erosion");
+					Undo.RegisterCompleteObjectUndo(terData, "Terrain Erosion");
 					// Start time...
 					DateTime startTime = DateTime.Now;
 					TerrainToolkit.ErosionProgressDelegate erosionProgressDelegate = new TerrainToolkit.ErosionProgressDelegate(updateErosionProgress);
@@ -832,7 +832,7 @@ public class TerrainToolkitEditor : Editor {
 						return;
 					}
 					TerrainData terData = ter.terrainData;
-					Undo.RegisterUndo(terData, "Terrain Erosion");
+					Undo.RegisterCompleteObjectUndo(terData, "Terrain Erosion");
 					// Start time...
 					DateTime startTime = DateTime.Now;
 					TerrainToolkit.ErosionProgressDelegate erosionProgressDelegate = new TerrainToolkit.ErosionProgressDelegate(updateErosionProgress);
@@ -861,12 +861,12 @@ public class TerrainToolkitEditor : Editor {
 			break;
 			// -------------------------------------------------------------------------------------------------------- TEXTURING TOOLS
 			case 2:
-			Terrain ter = (Terrain) terrain.GetComponent(typeof(Terrain));
-			if (ter == null) {
+			Terrain texTer = (Terrain) terrain.GetComponent(typeof(Terrain));
+			if (texTer == null) {
 				return;
 			}
-			TerrainData terData = ter.terrainData;
-			terrain.splatPrototypes = terData.splatPrototypes;
+			TerrainData texTerData = texTer.terrainData;
+			terrain.splatPrototypes = texTerData.splatPrototypes;
 			EditorGUILayout.Separator();
 			float mouseX;
 			EditorGUILayout.BeginHorizontal();
@@ -1095,7 +1095,7 @@ public class TerrainToolkitEditor : Editor {
 			EditorGUIUtility.LookLikeControls();
 			EditorGUILayout.EndHorizontal();
 			if (GUI.changed) {
-				terData.splatPrototypes = terrain.splatPrototypes;
+				texTerData.splatPrototypes = terrain.splatPrototypes;
 			}
 			if (nTextures == 0 && !assignTexture) {
 				EditorGUILayout.BeginHorizontal();
@@ -1114,7 +1114,7 @@ public class TerrainToolkitEditor : Editor {
 				buttonRect.height = 18;
 				if (GUI.Button(buttonRect, "Add texture")) {
 					terrain.addSplatPrototype(terrain.defaultTexture, nTextures);
-					terData.splatPrototypes = terrain.splatPrototypes;
+					texTerData.splatPrototypes = terrain.splatPrototypes;
 					EditorUtility.SetDirty(terrain);
 				}
 				EditorGUILayout.EndHorizontal();
@@ -1193,7 +1193,7 @@ public class TerrainToolkitEditor : Editor {
 					return;
 				}
 				TerrainData terData = ter.terrainData;
-				Undo.RegisterUndo(terData, "Terrain Erosion Brush");
+				Undo.RegisterCompleteObjectUndo(terData, "Terrain Erosion Brush");
 			}
 			terrain.isBrushPainting = true;
 		} else {

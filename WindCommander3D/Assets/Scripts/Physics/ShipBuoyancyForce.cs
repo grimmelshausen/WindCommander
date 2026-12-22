@@ -19,8 +19,8 @@ public class ShipBuoyancyForce : MonoBehaviour {
 
 		if (y < 0)  //only inside water
 		{
-			this.rigidbody.AddForce(Vector3.up * -y * waterLiftStrength); //push upwards (the water lift is not quadratic)
-			this.rigidbody.AddForce(Vector3.up * - this.rigidbody.velocity.y * damper);//dampen the y-movement because bouncy bouncy bouncy
+			this.GetComponent<Rigidbody>().AddForce(Vector3.up * -y * waterLiftStrength); //push upwards (the water lift is not quadratic)
+			this.GetComponent<Rigidbody>().AddForce(Vector3.up * - this.GetComponent<Rigidbody>().linearVelocity.y * damper);//dampen the y-movement because bouncy bouncy bouncy
 		}
 	}
 }

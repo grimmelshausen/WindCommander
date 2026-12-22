@@ -31,7 +31,7 @@ public class SailBlow : MonoBehaviour {
 
 
         // The wind relative to the ship's velocity
-        Vector3 relWind = wind.Wind() - ship.rigidbody.velocity;
+        Vector3 relWind = wind.Wind() - ship.GetComponent<Rigidbody>().linearVelocity;
 
 
         Vector3 dir = Vector3.zero;

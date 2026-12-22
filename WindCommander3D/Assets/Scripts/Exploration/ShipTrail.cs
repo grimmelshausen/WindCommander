@@ -16,7 +16,7 @@ public class ShipTrail : MonoBehaviour
 	void Update ()
 	{
 
-		mTrail.alpha = playerShip.rigidbody.velocity.magnitude;
+		mTrail.alpha = playerShip.GetComponent<Rigidbody>().linearVelocity.magnitude;
 
 	}
 }

@@ -109,7 +109,7 @@ public class TradeRouteCreator : MonoBehaviour
 	Vector3 GetMouseTargetPos (Town town)
 	{
 		if (town == null) return Game.GetMouseWaterPosition();
-		Transform trans = town.transform.FindChild("Anchor");
+		Transform trans = town.transform.Find("Anchor");
 		return (trans != null) ? trans.position : town.transform.position;
 	}
 	

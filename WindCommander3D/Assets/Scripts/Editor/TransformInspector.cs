@@ -22,7 +22,7 @@ public class TransformInspector : Editor
 		{
 			if (DrawButton("P", "Reset Position", IsResetPositionValid(trans), 20f))
 			{
-				Undo.RegisterUndo(trans, "Reset Position");
+				Undo.RegisterCompleteObjectUndo(trans, "Reset Position");
 				trans.localPosition = Vector3.zero;
 			}
 			pos = DrawVector3(trans.localPosition);
@@ -34,7 +34,7 @@ public class TransformInspector : Editor
 		{
 			if (DrawButton("R", "Reset Rotation", IsResetRotationValid(trans), 20f))
 			{
-				Undo.RegisterUndo(trans, "Reset Rotation");
+				Undo.RegisterCompleteObjectUndo(trans, "Reset Rotation");
 				trans.localEulerAngles = Vector3.zero;
 			}
 			rot = DrawVector3(trans.localEulerAngles);
@@ -46,7 +46,7 @@ public class TransformInspector : Editor
 		{
 			if (DrawButton("S", "Reset Scale", IsResetScaleValid(trans), 20f))
 			{
-				Undo.RegisterUndo(trans, "Reset Scale");
+				Undo.RegisterCompleteObjectUndo(trans, "Reset Scale");
 				trans.localScale = Vector3.zero;
 			}
 			scale = DrawVector3(trans.localScale);
@@ -56,7 +56,7 @@ public class TransformInspector : Editor
 		// If something changes, set the transform values
 		if (GUI.changed)
 		{
-			Undo.RegisterUndo(trans, "Transform Change");
+			Undo.RegisterCompleteObjectUndo(trans, "Transform Change");
 			trans.localPosition		= Validate(pos);
 			trans.localEulerAngles	= Validate(rot);
 			trans.localScale		= Validate(scale);

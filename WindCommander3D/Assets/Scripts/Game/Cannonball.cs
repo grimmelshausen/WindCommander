@@ -7,8 +7,8 @@ public class Cannonball : MonoBehaviour
 	// How much damage is applied on hit
 	public float damage = 5f;
 
-	// Particle emitter that will be creating a smoke trail behind the cannonball
-	public ParticleEmitter smokeEmitter;
+	// Particle system that will be creating a smoke trail behind the cannonball
+	public ParticleSystem smokeEmitter;
 
 	// Cannonballs will be destroyed after this much time passes
 	public float maxLifetime = 4f;
@@ -22,11 +22,13 @@ public class Cannonball : MonoBehaviour
 	// Cache some values
 	Rigidbody mRb;
 	float mSpawnTime = 0f;
+	float mSmokeRate = 0f;
 
 	void Start ()
 	{
-		mRb = rigidbody;
+		mRb = GetComponent<Rigidbody>();
 		mSpawnTime = Time.time;
+		if (smokeEmitter != null) mSmokeRate = smokeEmitter.emission.rateOverTimeMultiplier;
 	}
 
 	/// <summary>
@@ -41,7 +43,8 @@ public class Cannonball : MonoBehaviour
 		{
 			float factor = Mathf.Clamp01(lifetime / smokeCutoffTime);
 			factor = 1.0f - factor;
-			smokeEmitter.maxEmission = smokeEmitter.minEmission * factor;
+			ParticleSystem.EmissionModule emission = smokeEmitter.emission;
+			emission.rateOverTimeMultiplier = mSmokeRate * factor;
 		}
 
 		// Destroy the cannonballs once their lifetime expires
@@ -55,6 +58,6 @@ public class Cannonball : MonoBehaviour
 	void FixedUpdate ()
 	{
 		Vector3 pos = mRb.position;
-		if (pos.y < 0f) mRb.drag = 7f;
+		if (pos.y < 0f) mRb.linearDamping = 7f;
 	}
 }

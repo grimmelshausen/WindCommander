@@ -15,7 +15,7 @@ public class SpeedLabel : MonoBehaviour {
 	
 	// Update is called once per frame
 	void Update () {
-		this.label.text = "Speed " + Mathf.Round(ship.rigidbody.velocity.magnitude*10)/10;
+		this.label.text = "Speed " + Mathf.Round(ship.GetComponent<Rigidbody>().linearVelocity.magnitude*10)/10;
 
 
 

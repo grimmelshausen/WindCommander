@@ -29,7 +29,7 @@ public class ShipOrbit : MonoBehaviour
 			bool mouseInput = Input.GetMouseButton(0);
 
 			// Automatically show the cursor
-			if (!Application.isEditor && Input.GetMouseButtonUp(0)) Screen.showCursor = true;
+			if (!Application.isEditor && Input.GetMouseButtonUp(0)) Cursor.visible = true;
 
 			if (mouseInput)
 			{
@@ -56,7 +56,7 @@ public class ShipOrbit : MonoBehaviour
 				mOffset.y = Mathf.Clamp(mOffset.y, horizontalTiltRange.x, horizontalTiltRange.y);
 
 				// Automatically hide the cursor
-				if (mouseInput && !Application.isEditor && mOffset.magnitude > 10f) Screen.showCursor = false;
+				if (mouseInput && !Application.isEditor && mOffset.magnitude > 10f) Cursor.visible = false;
 			}
 			else if (Mathf.Abs(mOffset.x) < 35f)
 			{
